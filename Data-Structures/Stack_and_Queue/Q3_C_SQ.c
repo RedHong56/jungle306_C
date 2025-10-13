@@ -103,8 +103,40 @@ int main()
 
 int isStackPairwiseConsecutive(Stack *s)
 {
-  /* add your code here */
+    if (s == NULL || s->ll.head == NULL) return -1;
+    if (s->ll.size % 2 != 0) return 0;
+
+    Stack temp;
+    temp.ll.head = NULL;
+    temp.ll.size = 0;
+    int result = 1;
+
+    while (s->ll.size > 0)
+    {
+        int first = pop(s);
+        int second = pop(s);
+        if (abs(first - second) != 1) // abs 절댓값
+            result = 0;
+        push(&temp, second);
+        push(&temp, first);
+    }
+
+    while (temp.ll.size > 0)
+        push(s, pop(&temp));
+
+    return result;
 }
+/////////////////////////////////
+// int isStackPairwiseConsecutive(Stack *s) { 
+// 	if(s == NULL || s->ll.head == NULL) return -1; 
+// 	if(s->ll.size %2 != 0) return 0; int even, odd; 
+// 	while (s->ll.size != NULL) { 
+// 		even = pop(s); odd = pop(s);
+// 		if (even != odd-1){ return 0;
+// 		} 
+// 	}
+// 	return 1; 
+// }
 
 //////////////////////////////////////////////////////////////////////////////////
 

@@ -84,6 +84,7 @@ int main()
 			break;
 		case 2:
 			createStackFromLinkedList(&ll, &s); // You need to code this function
+			// printf("The resulting linked list is: \n");
 			printf("The resulting stack is: ");
 			printList(&(s.ll));
 			break;
@@ -113,14 +114,88 @@ int main()
 
 void createStackFromLinkedList(LinkedList *ll, Stack *s)
 {
-    /* add your code here */
+    if (ll == NULL || ll->head == NULL) return;
+
+    ListNode *cur = ll->head;
+    while (cur != NULL) {
+        push(s, cur->item);
+        cur = cur->next;
+    }
+}
+// 재귀사용
+void removeEvenValues(Stack *s) {
+    if (s->ll.head == NULL)
+        return;
+
+    int item = pop(s);
+    removeEvenValues(s); // 나머지 처리 먼저
+
+    if (item % 2 != 0)  // 홀수면 다시 push
+        push(s, item);
 }
 
-void removeEvenValues(Stack *s)
-{
-	/* add your code here */
-}
 
+/////////////////////// 짝수 제거 임시  stack 만들기/////////////////////////
+// 짝수 아이템 제거
+// void removeEvenValues(Stack *s){
+// 	if( s==NULL || &s->ll == NULL){
+// 		return;
+// 	}
+// 	// 임시 데이터 보관소 만들기
+// 	Stack temp_s;
+// 	temp_s.ll.head = NULL;
+// 	temp_s.ll.size = 0;
+// 	int item;
+// 	// 스택에 있는 값들 pop 시키면서 비교하기
+// 	while (s->ll.head != NULL)
+// 	{
+// 		item = pop(s);
+// 		if (item%2 !=0)
+// 		{
+// 			push(&temp_s, item);
+// 		}
+// 	}
+// 	while (temp_s.ll.head != NULL)
+// 	{
+// 		item = pop(&temp_s);
+// 		push(s, item);
+// 	}
+// 	return;
+// }
+
+/////////////////// 이것도 O(N2) 리스트 순서 그대로/////////////
+// {
+// 	if(ll ==NULL || ll->head==NULL){
+// 		return;
+// 	}
+// 	ListNode *cur=ll->head;
+// 	int item;
+// 	while (ll->size != 0)
+// 	{
+// 		if (cur->next == NULL){
+// 			item = cur->item;
+// 			push(s,item);
+// 			removeNode(ll, (ll->size)-1);
+// 			cur = ll->head;
+// 		}else{
+// 			cur = cur->next;
+// 		}
+// 	}
+// 	return;
+// }
+////////////////// 리스트의 findNode()를 사용해서 O(N2) 인 방식 리스트 순서 그대로/////////////////////////////////////////////
+	// if(ll ==NULL || ll->head==NULL){
+	// 	return;
+	// }
+
+	// int item;
+
+	// while(ll->size != 0){
+	// 	item = findNode(ll, (ll->size)-1)->item;
+	// 	push(s , item);
+	// 	removeNode(ll,(ll->size)-1);
+	// }
+	// 	return;
 //////////////////////////////////////////////////////////////////////////////////
 
 void push(Stack *s, int item)

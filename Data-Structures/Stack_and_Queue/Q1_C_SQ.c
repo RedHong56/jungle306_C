@@ -94,8 +94,8 @@ int main()
 			removeOddValues(&q); // You need to code this function
 			printf("The resulting queue after removing odd integers is: ");
 			printList(&(q.ll));
-			removeAllItemsFromQueue(&q);
-			removeAllItems(&ll);
+			// removeAllItemsFromQueue(&q);
+			// removeAllItems(&ll);
 			break;
 		case 0:
 			removeAllItemsFromQueue(&q);
@@ -116,12 +116,34 @@ int main()
 
 void createQueueFromLinkedList(LinkedList *ll, Queue *q)
 {
-	/* add your code here */
+	if (ll == NULL || ll->head == NULL){
+		return;
+	}
+	ListNode *temp= ll->head; // 구현 안정성 측면에서 temp 없이 접근하는게 더 좋음
+	int item;
+	while (temp != NULL){
+		item = temp->item;
+		enqueue(q, item);
+		temp = temp->next;
+		removeNode(ll,0);
+	}
+	return;
 }
 
-void removeOddValues(Queue *q)
+void removeOddValues(Queue *q) // item이 홀수면 제거
 {
-	/* add your code here */
+	//모든수를 deque하는데 짝수의 경우 다시 enque
+	int idx=0, item , times = q->ll.size;
+
+	while (idx < times)
+	{
+		item = dequeue(q);
+		if (item%2 ==0)
+		{
+			enqueue(q,item);
+		}
+		idx++;
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////////////

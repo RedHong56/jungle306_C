@@ -84,12 +84,53 @@ int main()
 }
 
 ////////////////////////////////////////////////////////////////////////
-
+// 기능: 리스트 반전 시키기
 void RecursiveReverse(ListNode **ptrHead)
 {
-	/* add your code here */
+
+    //  base case: 빈 리스트거나 마지막 노드면 그대로 반환
+    if (*ptrHead == NULL || (*ptrHead)->next == NULL)
+        return;
+
+    //  현재 head의 다음 노드부터 재귀 호출
+    ListNode *rest = (*ptrHead)->next;
+    RecursiveReverse(&rest);
+
+    //  돌아오면서 연결 방향 반전
+    (*ptrHead)->next->next = *ptrHead; //rest의 next 를 본인으로 설정하고
+    (*ptrHead)->next = NULL; // ptr 이 rest 보고 있는 방향을 끊어서 역방향으로
+
+    // head 갱신 (마지막 노드가 새 head가 됨)
+    *ptrHead = rest; // 이거 없으면 재귀 반환되고 첫 노드만 반환됨
 }
 
+////////////////// 반복문을 사용해서 뒤집기////////////
+	// if(*ptrHead == NULL || ptrHead ==NULL){
+	// 	return;
+	// }
+	// ListNode *pre, *cur = *ptrHead , *first = *ptrHead, *re_node = NULL;
+	// while (cur != NULL)
+	// {
+	// 	if (cur->next == NULL){
+	// 		if (re_node == NULL){
+	// 			re_node = cur;
+	// 			pre->next = NULL;
+	// 			re_node-> next = *ptrHead;
+	// 			*ptrHead = re_node;
+	// 		}else{
+	// 			pre->next = NULL;
+	// 			cur->next = re_node->next;
+	// 			re_node->next = cur;
+	// 			re_node = cur;
+	// 		}
+	// 	}else if (cur->next == first){
+	// 		return;
+	// 	}
+		
+	// 	pre = cur;
+	// 	cur = cur->next;
+	// }
+	// return;
 //////////////////////////////////////////////////////////////////////////////////
 
 void printList(LinkedList *ll){

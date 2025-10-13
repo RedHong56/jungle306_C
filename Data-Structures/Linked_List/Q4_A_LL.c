@@ -83,12 +83,96 @@ int main()
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
+// Q.3 과 다르게 insert로 접근하기: 기능: 짝수 만나면 인덱스 제일 끝으로 보내기
 void moveEvenItemsToBack(LinkedList *ll)
 {
-	/* add your code here */
-}
+	if (ll->head ==NULL || ll == NULL){
+		return;
+	}
+	ListNode *cur= ll->head, *odd_h=NULL, *odd=NULL, *even_h=NULL, *even=NULL;
+	int item;
+	while (cur != NULL){
+		int item = cur->item;
+		if (item%2 == 0){ //짝수 일 때
+			if(even == NULL){
+				even_h = cur;
+				even = cur;
+			}else{
+			even->next = cur;
+			even = cur; 
+			}
+		}else{ // 홀수 일 때
+			if(odd == NULL){
+				odd = cur;
+				odd_h = cur;
+			}else{
+			odd->next = cur;
+			odd = cur;
+			}
+		}
+		cur = cur->next;
+	}
 
+	// 출력 링크 연결
+    if (odd_h != NULL)
+        ll->head = odd_h;
+    else
+        ll->head = even_h;
+
+    if (odd != NULL)
+        odd->next = even_h;
+    if (even != NULL)
+        even->next = NULL;  // 끝을 닫기
+	return;
+}
+////////////////////////GPT 정리 리팩토링///////////////////////////////////////
+// if (ll == NULL || ll->head == NULL)
+//         return;
+
+//     ListNode *cur = ll->head;
+//     ListNode *odd_h = NULL, *odd = NULL;
+//     ListNode *even_h = NULL, *even = NULL;
+
+//     while (cur != NULL) {
+//         ListNode *next = cur->next;
+//         cur->next = NULL;
+
+//         if (cur->item % 2 == 0)
+//             appendNode(&even_h, &even, cur);
+//         else
+//             appendNode(&odd_h, &odd, cur);
+
+//         cur = next;
+//     }
+
+//     ll->head = (odd_h != NULL) ? odd_h : even_h;
+//     if (odd != NULL) odd->next = even_h;
+//     if (even != NULL) even->next = NULL;
+////////////////////////////removeNode의 free 때문에 오류/////////////////////////////////////////////
+    // if (ll == NULL || ll->head == NULL)
+    //     return;
+
+    // ListNode *cur = ll->head;
+    // int idx = 0;               // 현재 인덱스 추적용
+    // int initialSize = ll->size; // 원래 리스트 크기 (반복 안정성 확보)
+
+    // while (cur != NULL && idx < initialSize) {
+    //     int item = cur->item; // 현재 노드 값 저장
+    //     ListNode *next = cur->next; // 다음 노드 미리 저장 (removeNode 후 접근 방지)
+
+    //     // 짝수이면 뒤로 보내기
+    //     if (item % 2 == 0) {
+    //         insertNode(ll, ll->size, item); // 맨 뒤에 삽입
+    //         removeNode(ll, idx);            // 현재 위치에서 삭제
+    //         // 삭제 후 idx는 그대로 (리스트가 한 칸 당겨졌기 때문)
+    //     } else {
+    //         idx++; // 홀수면 인덱스 한 칸 이동
+    //     }
+
+    //     cur = next; // 다음 노드로 이동
+    // }
+
+    // return;
 ///////////////////////////////////////////////////////////////////////////////////
 
 void printList(LinkedList *ll){

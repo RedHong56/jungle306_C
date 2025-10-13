@@ -100,13 +100,76 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
+// 기능: 절반 나누기 단, 홀수라면 첫번째 리스트가 더 많게 이미 리스트는 제공되어 있음
 void frontBackSplitLinkedList(LinkedList *ll, LinkedList *resultFrontList, LinkedList *resultBackList)
 {
-	/* add your code here */
+	// 아이디어 1: Deep copy split index에 따라 insert 해주기 -> 원본 손상 X
+	if(ll->head ==NULL || ll ==NULL){
+		return;
+	}
+	ListNode *cur = ll->head;
+	int idx=0, size = ll->size;
+	if (size%2!=0){ //int split_point = (ll->size + 1) / 2;
+		size++;
+	}
+	while (cur != NULL)
+	{
+		if(idx < size/2){
+			insertNode(resultFrontList,resultFrontList->size, cur->item);
+		}else{
+			insertNode(resultBackList, resultBackList->size, cur->item);
+		}
+		cur = cur->next;
+		idx++;
+	}
+	
+	return;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
 
+	// 아이디어 2: cur을 통해 size 를 이용해 직접 포인터 변경으로 셋팅해주기 Size-based split
+	// 원본의 리스트를 front 와 back으로 나누었기에 remove ll 원본을 지우면 free에서 문제가 발생 double free / invalid pointer 오류 발생
+	// 1. 반환조건
+	// if(ll == NULL || ll->head == NULL) {
+	// 	return;}
+	// ListNode *temp= ll->head, *front=NULL, *back=NULL;
+	// int split_point = ll->size/2, idx=0;
+	// if (split_point%2 == 0){
+	// 	split_point ++;
+	// }
+	// while(temp != NULL){
+	// 	if(idx < split_point){
+	// 		if(front == NULL){
+	// 			front = temp;
+	// 			resultFrontList->head = front;
+	// 			resultFrontList->size ++;
+	// 		}else{
+	// 			front->next = temp;
+	// 			front = temp;
+	// 			resultFrontList->size ++;
+	// 		}
+	// 	}else{
+	// 		if(back == NULL){
+	// 			if(front != NULL){front->next = NULL;}
+	// 			back = temp;
+	// 			resultBackList->head = back;
+	// 			resultBackList->size ++;
+	// 		}else{
+	// 			back->next = temp;
+	// 			back = temp;
+	// 			resultBackList->size ++;
+	// 		}
+	// 	}
+	// 	temp = temp->next;
+	// 	idx++;
+	// }
+	// if (back != NULL)
+	// {
+	// 	back->next = NULL;
+	// }
+	
+//////////////////////////////
 void printList(LinkedList *ll){
 
 	ListNode *cur;

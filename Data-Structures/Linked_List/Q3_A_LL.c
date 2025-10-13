@@ -83,10 +83,51 @@ int main()
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
+//기능: 짝수 앞으로 몰아두고 홀수 뒤로 몰아 두기
+	//아이디어 1: 홀수 리스트를 따로 갱신하고 짝수 리스트 마지막에 붙여주기
+	//아이디어 2: 마지막 노드를 찍고 갱신해주기
+/////////////GPT: 성능이 중요할 땐 insertNode 대신 포인터 직접 조작, 가독성이 중요할 땐 함수 재사용이 답이에요.//////////////////
 void moveOddItemsToBack(LinkedList *ll)
 {
-	/* add your code here */
+	if (ll->head == NULL){
+		return;
+	}
+	ListNode *odd=NULL, *odd_head=NULL, *even_head=NULL, *even=NULL; //이렇게 리스트를 만들지 않고 붙여주면 끝
+	ListNode *cur= ll->head;
+	// 1. 짝수, 홀수 검사
+	while (cur != NULL){
+		// 2. 홀수면 홀수들끼리 따로 리스트 만들어주기
+		if((cur->item)%2 ==0){
+			if (even_head==NULL){
+				even_head = cur;
+				even = cur;
+			}else{
+				even->next = cur;
+				even = cur;
+			}
+		}else{
+			if(odd_head==NULL){
+				odd_head= cur;
+				odd = cur;
+			}else{
+				odd->next = cur;
+				odd = cur;
+			}
+		}
+		cur = cur->next;
+	}
+	// 3. 짝수면 짝수 뒤에 짝수를 이어주기 짝수도 기억을 해줘야 될거같은데? -> pre로 해야겠다
+    // 연결 마무리
+    if (even_head != NULL)
+        ll->head = even_head;
+    else
+        ll->head = odd_head;
+
+    if (even != NULL)
+        even->next = odd_head;
+    if (odd != NULL)
+        odd->next = NULL;  // 끝을 닫기
+	return;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

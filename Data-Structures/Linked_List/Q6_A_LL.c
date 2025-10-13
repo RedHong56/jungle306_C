@@ -85,13 +85,58 @@ int main()
 }
 
 ////////////////////////////////////////////////////////////////////////
+// ptrHead → head의 주소
 
-int moveMaxToFront(ListNode **ptrHead)
+// *ptrHead → 진짜 head (즉, 첫 번째 노드를 가리키는 포인터)
+
+// **ptrHead → 첫 번째 노드의 실제 구조체(안의 item, next 등)
+int moveMaxToFront(ListNode **ptrHead) //&헤드노드의 주소가 들어감
 {
-    /* add your code here */
+	if (ptrHead== NULL){
+		return 0;
+	}
+	ListNode *cur = *ptrHead , *pre, *pre_max, *max_node = *ptrHead;
+	int cur_item, max_item = cur->item;
+
+	while (cur != NULL){
+		cur_item = cur->item;
+		if (max_item < cur_item){
+			max_node = cur;
+			max_item = cur->item;
+			pre_max = pre;
+		}
+		pre = cur;
+		cur = cur->next;
+	}
+	if (max_node == *ptrHead){ ////// GPT 도움 예외 처리
+		return 0;
+	}
+	pre_max->next = max_node->next;
+	max_node ->next = *ptrHead;
+	*ptrHead = max_node;
+	return 0;
 }
 
+/////////////// remove, insert 함수 실패 because : ll 주소 못받음////////
+	// if (ptrHead== NULL){
+	// 	return 0;
+	// }
+	// ListNode *cur = *ptrHead , *max_node = *ptrHead;
+	// int i=0, cur_item, max_item = cur->item, idx=0;
+	// while (cur != NULL){
+	// 	cur_item= cur->item;
+	// 	if(max_item<cur_item){
+	// 		max_node = cur;
+	// 		max_item= max_node->item;
+	// 		idx = i;
+	// 	}
+	// 	cur = cur->next;
+	// 	i++;
+	// }
+
+	// return idx;
 //////////////////////////////////////////////////////////////////////////////////
+
 
 void printList(LinkedList *ll){
 
