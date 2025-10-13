@@ -8,6 +8,7 @@ Purpose: Implementing the required functions for Question 7 */
 
 #include <stdio.h>
 #include <stdlib.h>
+#include<string.h>
 
 #define MIN_INT -1000
 
@@ -102,9 +103,46 @@ int main()
 }
 
 ////////////////////////////////////////////////////////////
+// "(":40  ")":41 "[": 91 "]":93 "{": 123 "}":125 ASKII
 int balanced(char *expression)
 {
-/* add your code here */
+
+	Stack temp;
+	temp.ll.head = NULL;
+	temp.ll.size = 0;
+	int loop = strlen(expression), idx=0; // 문자 갯수
+	int item;
+	while (idx<loop){
+		// 스택에 넣고 빼는과정
+		if (expression[idx]=='(' || expression[idx]=='{' || expression[idx]=='[')
+		{
+			push(&temp, expression[idx]); //아스키 코드로 들어감
+		}else{
+			if(isEmptyStack(&temp))return 1;
+			item = pop(&temp);
+			if (expression[idx] == ')' && item !=40) {
+				// printf("%d %d %c\n", idx, item, expression[idx]);
+				return 1;
+				
+			}
+			else if (expression[idx] == ']' && item !=91) {
+				// printf("%d %d %c\n", idx, item, expression[idx]);
+				return 1;
+			}
+
+			else if (expression[idx] == '}' && item !=123) {
+				// printf("%d %d %c\n", idx, item, expression[idx]);
+				return 1;
+			}
+		}
+		idx++;
+	}
+	//스택이 남았을때 ret 1
+	if(isEmptyStack(&temp)){
+		return 0;
+	}
+	// printf("%d %d %c\n", idx, item, expression[idx]);
+	return 1;
 }
 
 ////////////////////////////////////////////////////////////

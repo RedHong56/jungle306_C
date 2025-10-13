@@ -109,10 +109,46 @@ int main()
 
 ////////////////////////////////////////////////////////////
 
+// void removeUntil(Stack *s, int value)
+// {
+//     if (s == NULL || s->ll.head == NULL)
+//         return;
+
+//     int item;
+//     while (s->ll.head != NULL)
+//     {
+//         item = pop(s);
+//         if (item == value)
+// 			// push(s, item);
+//             break; // value 발견 → 멈춤
+//     }
+// }
+// ////////////내가 한거 임시 스택 만들기 -> 메모리 잡아먹음////////////
+// 기능: 내가 원하는 value에서 부터 Head까지 삭제
 void removeUntil(Stack *s, int value)
 {
-/* add your code here */
+	if (s == NULL)
+		return;
+	Stack temp;
+	temp.ll.head = NULL;
+	temp.ll.size = 0 ;
+	int item, val_swich =0 ;
+	while (s->ll.head != NULL)
+	{
+		item = pop(s);
+		if (item == value) val_swich++;
+		if(val_swich){
+			push(&temp, item);
+		}
+	}
+	while (temp.ll.head !=NULL)
+	{
+		item = pop(&temp);
+		push(s, item);
+	}
+	return;
 }
+
 
 //////////////////////////////////////////////////////////////////////////////////
 

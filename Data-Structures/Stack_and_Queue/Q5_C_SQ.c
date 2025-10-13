@@ -109,7 +109,15 @@ int main()
 
 void recursiveReverse(Queue *q)
 {
-/* add your code here */
+	if (q->ll.head == NULL){
+		return;
+	}
+	int item;
+	item = dequeue(q);
+	recursiveReverse(q);
+	enqueue(q, item);
+	return;
+	// 실무에서는 iterative(반복) 방식이 더 안전
 }
 
 //////////////////////////////////////////////////////////////////

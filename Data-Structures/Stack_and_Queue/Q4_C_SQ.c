@@ -112,7 +112,21 @@ int main()
 
 void reverse(Queue *q)
 {
-/* add your code here */
+	if(q==NULL || q->ll.head == NULL) return;
+	Stack temp;
+	temp.ll.head = NULL;
+	temp.ll.size = 0;
+	int item;
+
+	while (q->ll.head != NULL){
+		item = dequeue(q);
+		push(&temp, item);
+	}
+	while (temp.ll.head != NULL){
+		item = pop(&temp);
+		enqueue(q, item);
+	}
+	return;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
