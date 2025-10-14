@@ -102,10 +102,18 @@ int main()
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
+// test:
+// 25 30 65 50 10 60 75
+// 50 30 25 10
 void printSmallerValues(BTNode *node, int m)
 {
-	/* add your code here */
+	if (node == NULL) return;
+    if(node->item < m){
+        printf("%d ",node->item);
+    }
+    printSmallerValues(node->left, m);
+    printSmallerValues(node->right, m);
+    //프린트 부터 하기 때문에 전위 순회
 }
 
 //////////////////////////////////////////////////////////////////////////////////

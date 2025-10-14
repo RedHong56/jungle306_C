@@ -99,10 +99,23 @@ int main()
 //////////////////////////////////////////////////////////////////////////////////
 
 int countOneChildNodes(BTNode *node)
-
+// 자식 하나인 놈 root 노드 카운트
 {
-    /* add your code here */
+    if (node == NULL) return 0;
+    BTNode *left=node -> left, *right = node -> right;
+    int valid = 0;
+    if ((left == NULL && right != NULL) || (left != NULL && right == NULL)){
+        valid ++;
+    }
+    return countOneChildNodes(node->left) + countOneChildNodes(node->right) + valid;
 }
+////////////////////////////GPT 간결 버전////////////////////////////
+// int countOneChildNodes(BTNode *node)
+// {
+//     if (node == NULL) return 0;
+//     int hasOneChild = (node->left == NULL) != (node->right == NULL); // XOR 논리
+//     return hasOneChild + countOneChildNodes(node->left) + countOneChildNodes(node->right);
+// }
 
 ///////////////////////////////////////////////////////////////////////////////////
 

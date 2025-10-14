@@ -11,19 +11,19 @@ Purpose: Implementing the required functions for Question 1 */
 
 //////////////////////////////////////////////////////////////////////////////////
 typedef struct _btnode{
-	int item;
+	int item; //각 노드는 본인 값과 자식 관계인 두개의 노드를 가짐
 	struct _btnode *left;
 	struct _btnode *right;
 } BTNode;   // You should not change the definition of BTNode
 
 /////////////////////////////////////////////////////////////////////////////////
 
-typedef struct _stackNode{
+typedef struct _stackNode{ //자식관계인거 같은데?
     BTNode *btnode;
     struct _stackNode *next;
 }StackNode;
 
-typedef struct _stack{
+typedef struct _stack{ // root
     StackNode *top;
 }Stack;
 
@@ -112,16 +112,40 @@ int main()
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
 int identical(BTNode *tree1, BTNode *tree2)
-
 {
-   /* add your code here */
+    if (tree1 == NULL && tree2 == NULL)
+        return 1;
+    if (tree1 == NULL || tree2 == NULL)
+        return 0;
+
+    if (tree1->item != tree2->item)
+        return 0;
+
+    return identical(tree1->left, tree2->left) &&
+           identical(tree1->right, tree2->right);
 }
 
-/////////////////////////////////////////////////////////////////////////////////
+/////////////////// 첫노드로 판단되는 잘못된 코드 ////////////
+// int identical(BTNode *tree1, BTNode *tree2){
+//     if (tree1 == NULL && tree2 == NULL) return 1; // 끝에 같이 자식이 없을수있기에
+//     if (tree1 == NULL || tree2 == NULL) return 0;
 
-BTNode *createBTNode(int item){
+//     // 일단 아이템 부터확인 
+//     if (tree1->item == tree2->item){
+//         //그 다음 left 노드를 다시 identical에 넣기
+//         // right 노드를 identical에 넣기 만약 
+//         identical(tree1->left, tree2->left);
+//         identical(tree1->right, tree2->right);
+//         return 1;
+//     }
+//     return 0;
+
+// }
+
+/////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////가장중요///////////////////////////////////////////////////////////////가장중요
+BTNode *createBTNode(int item){ //힙으로 노드를 만들고 아이템을 삽입
     BTNode *newNode = malloc(sizeof(BTNode));
     newNode->item = item;
     newNode->left = NULL;
@@ -130,7 +154,6 @@ BTNode *createBTNode(int item){
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
 
 BTNode *createTree()
 {
@@ -144,17 +167,17 @@ BTNode *createTree()
 
     printf("Input an integer that you want to add to the binary tree. Any Alpha value will be treated as NULL.\n");
     printf("Enter an integer value for the root: ");
-    if(scanf("%d",&item) > 0)
+    if(scanf("%d",&item) > 0) // 숫자 입력해 루트
     {
-        root = createBTNode(item);
-        push(&stk,root);
+        root = createBTNode(item); 
+        push(&stk,root); //헤드로 삽입헤두면
     }
     else
     {
-        scanf("%c",&s);
+        scanf("%c",&s); // 문자 입력
     }
 
-    while((temp =pop(&stk)) != NULL)
+    while((temp =pop(&stk)) != NULL) // 처음 헤드 삽입하면 팝되
     {
 
         printf("Enter an integer value for the Left child of %d: ", temp->item);

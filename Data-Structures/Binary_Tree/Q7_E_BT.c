@@ -97,12 +97,27 @@ int main()
     }
     return 0;
 }
-
+//////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////
 
 int smallestValue(BTNode *node)
 {
-	/* add your code here */
+	if(node ==NULL) return INT_MAX;
+    //전체 순회해서 가장 작은 값 찾기
+    int left, right , small = node->item;
+    left = smallestValue(node->left);
+    right = smallestValue(node->right);
+        if(left>right){
+            if (small>right){
+                small=right ;
+            }
+        }
+        else{
+            if (small>left){
+                small=left ;
+            }
+        }
+    return small;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

@@ -99,16 +99,25 @@ int main()
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
+// 자식 - 자식 - 자식 가진 노드 뽑아내기
 int hasGreatGrandchild(BTNode *node)
-{
-	/* add your code here */
+{   
+	if(node == NULL) return 0;
+    
+    int left = hasGreatGrandchild(node->left);
+    int right = hasGreatGrandchild(node->right);
+    int count = (left>right ? left : right) + 1 ;
+
+    if(count>3){
+        printf("%d ",node->item);
+    }
+    return count;
 }
 
 //////////////////////////////////////////////////////////////////////////////////
 
 BTNode *createBTNode(int item)
-{
+{   
     BTNode *newNode = malloc(sizeof(BTNode));
     newNode->item = item;
     newNode->left = NULL;

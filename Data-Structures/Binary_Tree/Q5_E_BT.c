@@ -103,9 +103,17 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
-void mirrorTree(BTNode *node)
+void mirrorTree(BTNode *node) // root 기준 반전
 {
-	/* add your code here */
+	if(node == NULL) return;
+    BTNode *left = node->left, *right= node->right, *temp;
+    mirrorTree(node->left);
+    mirrorTree(node->right);
+    temp = left;
+    node->left = right;
+    node->right = temp;
+    return;
+
 }
 
 //////////////////////////////////////////////////////////////////////////////////

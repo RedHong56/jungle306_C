@@ -93,11 +93,19 @@ int main()
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
-int maxHeight(BTNode *node)
+// 트리 만들어 지는 순서가
+int maxHeight(BTNode *node) // 트리의 최대 높이
 
 {
-    /* add your code here */
+    if (node == NULL) return -1;
+    
+    int left = maxHeight(node->left);
+    int right = maxHeight(node->right);
+    if (left>right)
+    return left + 1;
+    else
+    return right + 1;
+        
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

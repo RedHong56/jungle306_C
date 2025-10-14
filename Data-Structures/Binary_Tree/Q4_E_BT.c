@@ -103,7 +103,13 @@ int main()
 int sumOfOddNodes(BTNode *node)
 
 {
-    /* add your code here */
+    if(node == NULL)return 0;
+    BTNode *left = node->left , *right= node->right;
+    int itemOdd=0;
+    if (left == NULL && right == NULL && ((node->item %2) != 0)){
+        itemOdd = node->item;
+    }
+    return itemOdd + sumOfOddNodes(left) + sumOfOddNodes(right);
 }
 
 //////////////////////////////////////////////////////////////////////////////////
