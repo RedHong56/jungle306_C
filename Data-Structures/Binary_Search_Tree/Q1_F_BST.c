@@ -90,29 +90,44 @@ int main()
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
+///////////////////////////////////////////////////////////////////////////////
 void levelOrderTraversal(BSTNode* root)
 {
-
-    /* add your code here */
+	if(root == NULL) return;
+	Queue *que = malloc(sizeof(Queue));
+	BSTNode *temp;
+	que->head = NULL;
+	que->tail = NULL;
+	enqueue(&(que->head), &(que->tail), root);
+	while (que->head!= NULL){
+		temp = dequeue(&(que->head),&(que->tail));
+		if(temp != NULL){
+		printf("%d ", temp->item);
+		enqueue(&(que->head), &(que->tail), temp->left);
+		enqueue(&(que->head), &(que->tail), temp->right);
+		}
+	}
+	free(que);
+	que =NULL;
+	return;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 
-void insertBSTNode(BSTNode **node, int value){
-	if (*node == NULL)
+void insertBSTNode(BSTNode **node, int value){ //더블 포인터 의도 파악
+	if (*node == NULL) // 노드 주소가 없으면 
 	{
-		*node = malloc(sizeof(BSTNode));
+		*node = malloc(sizeof(BSTNode)); //노드를 만들어준다
 
-		if (*node != NULL) {
-			(*node)->item = value;
+		if (*node != NULL) {  // 노드 주소가 있으면 노드 생성
+			(*node)->item = value; // 노등의 아이템을 받은 값으로 해주고
 			(*node)->left = NULL;
 			(*node)->right = NULL;
 		}
 	}
 	else
 	{
-		if (value < (*node)->item)
+		if (value < (*node)->item) //만약 값이 
 		{
 			insertBSTNode(&((*node)->left), value);
 		}

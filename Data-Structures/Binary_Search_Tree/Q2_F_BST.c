@@ -90,7 +90,18 @@ int main()
 
 void inOrderTraversal(BSTNode *root)
 {
-	 /* add your code here */
+	if(root == NULL) return;
+	Stack *stk = malloc(sizeof(Stack));
+	BSTNode *temp;
+	stk->top= NULL;
+	temp = root;
+	while(stk != NULL){
+		if(temp->right != NULL) push(stk, temp->right);
+		if(temp != NULL) push(stk, temp);
+		if()
+	}
+
+
 }
 
 ///////////////////////////////////////////////////////////////////////////////
