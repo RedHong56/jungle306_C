@@ -88,12 +88,39 @@ int main()
 }
 
 //////////////////////////////////////////////////////////////////////////////////
-
+// 내 생각 모든 노드를 푸쉬하고 모든 노드를 팝하면 안될까? => 이건 전위의 역순 비슷한게 될 뿐임
 void postOrderIterativeS1(BSTNode *root)
 {
-	 /* add your code here */
-}
+	if(root == NULL) return;
 
+	Stack s;
+	BSTNode *lastVisited=NULL, *cur=NULL;
+	s.top = NULL;
+	cur = root;
+	// 스택 삽입을 순서대로 하고 프린트만 하면됨
+	// 1. root pucsh
+	while (cur != NULL || !isEmpty(&s))
+	{
+		if (cur != NULL)
+		{
+			push(&s, cur);
+			cur = cur->left;
+		}
+		else{
+			if(peek(&s)->right != NULL && lastVisited !=peek(&s)->right)
+			{
+				cur =peek(&s)->right;
+			}
+			else
+			{
+				lastVisited = pop(&s);
+				printf("%d ", lastVisited->item);
+			}
+		}
+	}
+	
+	
+}
 ///////////////////////////////////////////////////////////////////////////////
 
 void insertBSTNode(BSTNode **node, int value){

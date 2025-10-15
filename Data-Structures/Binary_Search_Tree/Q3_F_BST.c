@@ -91,9 +91,29 @@ int main()
 
 void preOrderIterative(BSTNode *root)
 {
-	 /* add your code here */
-}
+	if(root == NULL) return;
 
+	Stack stk;
+	BSTNode *temp=NULL, *cur=NULL;
+	stk.top = NULL;
+	cur = root;
+
+	while(cur != NULL || !isEmpty(&stk)){
+
+		if(cur != NULL)
+		{
+			push(&stk, cur);
+			printf("%d ", cur->item);
+			cur = cur->left;
+		}
+		else // left 없으면?
+		{ 
+			cur = pop(&stk);
+			cur = cur->right;
+		}
+	}
+	return ;
+}
 ///////////////////////////////////////////////////////////////////////////////
 
 void insertBSTNode(BSTNode **node, int value){
